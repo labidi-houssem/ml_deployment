@@ -10,6 +10,7 @@ import { AuthDialogProvider } from "./context/AuthDialogContext";
 const dmsans = DM_Sans({ subsets: ["latin"] });
 import NextTopLoader from 'nextjs-toploader';
 import ToasterContext from "./api/contex/ToasetContex";
+import Chatbot from "@/components/Chatbot";
 
 export default function RootLayout({
   children,
@@ -35,6 +36,7 @@ export default function RootLayout({
             <Footer />
           </Aoscompo>
           <ScrollToTop />
+          <Chatbot />
           <ToasterContext />
         </ThemeProvider>
         </SessionProviderComp>

@@ -4,6 +4,8 @@ from typing import Optional
 import joblib
 import json
 import numpy as np
+import logging
+from fastapi.concurrency import run_in_threadpool
 from fastapi.middleware.cors import CORSMiddleware
 import os
 
@@ -22,6 +24,10 @@ class PredictResponse(BaseModel):
     metadata: Optional[dict] = None
 
 app = FastAPI(title="CGPA Predictor Service")
+
+# Configure basic logging
+logging.basicConfig(level=logging.INFO)
+logger = logging.getLogger("predict_service")
 
 # Allow requests from local dev frontend
 app.add_middleware(
@@ -67,6 +73,17 @@ async def health():
     return {"ok": True, "model_loaded": pipeline is not None}
 
 
+@app.get("/debug")
+async def debug_info():
+    # lightweight debug endpoint to inspect model state
+    info = {
+        "model_loaded": pipeline is not None,
+        "model_path": MODEL_PATH,
+        "metadata_keys": list(metadata.keys()) if isinstance(metadata, dict) else None,
+    }
+    return info
+
+
 @app.post("/predict", response_model=PredictResponse)
 async def predict(payload: PredictRequest):
     if pipeline is None:
@@ -92,9 +109,13 @@ async def predict(payload: PredictRequest):
 
     X = np.array(values).reshape(1, -1)
 
+    logger.info("/predict called with values=%s", values)
+
     try:
-        y_pred = pipeline.predict(X)
+        # run blocking predict in threadpool to avoid blocking the event loop
+        y_pred = await run_in_threadpool(pipeline.predict, X)
     except Exception as e:
+        logger.exception("Prediction failed")
         raise HTTPException(status_code=500, detail=f"Prediction failed: {e}")
 
     return {"prediction": float(y_pred[0]), "model": MODEL_PATH, "metadata": metadata}

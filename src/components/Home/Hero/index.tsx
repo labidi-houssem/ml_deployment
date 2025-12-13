@@ -46,7 +46,7 @@ const Hero = () => {
                                 </span>
                             </Link>
                             <Link
-                                href="/"
+                                href="/cgpa-prediction"
                                 data-aos="fade-up"
                                 data-aos-delay="600"
                                 data-aos-duration="1000"

@@ -7,7 +7,6 @@ import pandas as pd
 app = Flask(__name__)
 CORS(app)
 
-
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 MODEL_DIR = os.path.join(BASE_DIR, "src", "app", "ml_clustering_model")
 
@@ -184,7 +183,7 @@ def predict():
             "riskLabel": label_en,
             "probabilities": probabilities,
             "comparison": comparison,
-            "interpretation": interpretation  # 🔥 IMPORTANT
+            "interpretation": interpretation  
         })
 
     except Exception as e:

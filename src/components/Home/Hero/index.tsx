@@ -13,7 +13,7 @@ const Hero = () => {
                             data-aos-duration="1000"
                             className="relative z-0  inline-block text-primary text-lg font-bold before:absolute before:content-[''] before:bg-primary/20  before:w-full before:h-2 before:-z-1 dark:before:-z-1 before:bottom-0"
                         >
-                            Starts on 16 June 2024
+                            Starts on 16 June 2026
                         </p>
                         <h1
                             className="py-4"

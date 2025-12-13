@@ -428,7 +428,7 @@ const DashboardClient = () => {
     <>
       <HeroSub
         title="Students Mental Health Dashboard"
-        description="Analyse visuelle de 10 000 étudiants "
+        description="Visual analysis of 10,000 students"
         breadcrumbLinks={breadcrumbLinks}
       />
 

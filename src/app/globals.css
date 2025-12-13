@@ -88,6 +88,80 @@ body {
     @apply h-full;
   }
   /* Outline Primary Button Hover End */
+
+  /* Range input (slider) styling: circular thumb, smooth hover/active, cross-browser */
+  input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: auto;
+    background: transparent;
+  }
+
+  /* WebKit track: make transparent so component's inline gradient shows through */
+  input[type="range"]::-webkit-slider-runnable-track {
+    height: 6px;
+    background: transparent;
+    border-radius: 9999px;
+  }
+
+  /* WebKit thumb */
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    margin-top: -7px; /* center thumb on 6px track */
+    border-radius: 9999px;
+    background: #4F46E5; /* indigo-600 */
+    border: 3px solid #ffffff;
+    box-shadow: 0 6px 18px rgba(79,70,229,0.18);
+    cursor: pointer;
+    transition: transform 120ms ease, box-shadow 120ms ease;
+  }
+
+  input[type="range"]:hover::-webkit-slider-thumb {
+    transform: scale(1.06);
+  }
+
+  input[type="range"]:active::-webkit-slider-thumb {
+    transform: scale(1.12);
+    box-shadow: 0 8px 22px rgba(79,70,229,0.22);
+  }
+
+  /* Firefox track & thumb: transparent track so component fill is visible */
+  input[type="range"]::-moz-range-track {
+    height: 6px;
+    background: transparent;
+    border-radius: 9999px;
+  }
+  input[type="range"]::-moz-range-thumb {
+    width: 20px;
+    height: 20px;
+    border-radius: 9999px;
+    background: #4F46E5;
+    border: 3px solid #ffffff;
+    box-shadow: 0 6px 18px rgba(79,70,229,0.18);
+    cursor: pointer;
+    transition: transform 120ms ease, box-shadow 120ms ease;
+  }
+
+  /* IE/Edge (legacy) */
+  input[type="range"]::-ms-track {
+    height: 6px;
+    background: transparent;
+    border-color: transparent;
+    color: transparent;
+  }
+  input[type="range"]::-ms-thumb {
+    width: 20px;
+    height: 20px;
+    border-radius: 9999px;
+    background: #4F46E5;
+    border: 3px solid #ffffff;
+    box-shadow: 0 6px 18px rgba(79,70,229,0.18);
+    cursor: pointer;
+  }
 }
 
 .blog-details p,

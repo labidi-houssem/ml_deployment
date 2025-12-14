@@ -29,7 +29,7 @@ const Conferences = () => {
                 and professional support options that can guide you toward feeling better — one step at a time
               </p>
               <Link
-                href="/"
+                href="/recommend"
                 className="btn_outline btn-2 hover-outline-slide-down"
               >
                 <span>Get Recommendations</span>

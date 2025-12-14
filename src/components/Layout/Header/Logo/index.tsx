@@ -4,6 +4,7 @@ import Link from 'next/link';
 const Logo: React.FC = () => {
 
     return (
+        <div className="relative -top-1.89">
         <Link href="/">
             <Image
                 src="/images/logo/logo_light.png"
@@ -24,6 +25,7 @@ const Logo: React.FC = () => {
                 className='dark:block hidden'
             />
         </Link>
+        </div>
     );
 };
 

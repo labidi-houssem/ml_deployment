@@ -14,6 +14,4 @@ export const headerData: HeaderItem[] = [
   },
   { label: "Contact", href: "/contact" },
   { label: "Dashboard", href: "/dashboard" },
-  { label: "ML Assessment", href: "/ml-assessment" },
-  { label: "Documentation", href: "/documentation" },
 ];  

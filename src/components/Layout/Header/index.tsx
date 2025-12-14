@@ -78,14 +78,14 @@ const Header: React.FC = () => {
     <>
     <div className="relative"></div>
     <header
-      className={`fixed h-24 top-0 py-1 z-50 w-full bg-transparent transition-all  ${
+      className={`fixed h-24 top-0 py-1 z-50  w-full bg-transparent transition-all  ${
         sticky ? "shadow-lg dark:shadow-darkmd bg-white dark:bg-secondary" : "shadow-none"
       }`}
     >
       <div className="container">
-        <div className="flex items-center justify-between py-6">
+        <div className="hidden lg:flex flex-grow items-center justify-center space-x-6 translate-y-1 ">
           <Logo />
-          <ul className="hidden lg:flex flex-grow items-center justify-center space-x-6">
+      <ul className="hidden lg:flex flex-grow items-center justify-center space-x-6 translate-y-1">
             {headerData.map((item, index) => (
               <HeaderLink key={index} item={item} />
             ))}
@@ -123,7 +123,7 @@ const Header: React.FC = () => {
                 setIsSignInOpen(true);
               }}
             >
-              <span className="!py-2 !px-4">Sign In</span>
+              <span className="!py-1 !px-5 min-w-[104px] text-center">Sign In</span>
             </Link>
             {isSignInOpen && (
               <div
@@ -149,7 +149,7 @@ const Header: React.FC = () => {
                 setIsSignUpOpen(true);
               }}
             >
-              <span className="!py-2 !px-4">Sign Up</span>
+              <span className="!py-1 !px-5 min-w-[104px] text-center">Sign Up</span>
             </Link>
             {isSignUpOpen && (
               <div

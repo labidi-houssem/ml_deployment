@@ -9,6 +9,7 @@ import Upcoming from '@/components/Home/Upcoming';
 import Testimonials from '@/components/Home/Testimonials';
 import TicketSection from '@/components/Home/TicketSection';
 import Developpers from '@/components/Home/Developpers';
+import Clustering from '@/components/Home/clustering';
 export const metadata: Metadata = {
   title: "Studentsense",
 };
@@ -21,6 +22,7 @@ export default function Home() {
       <WorkSpeakers/>
       <EventTicket/>
       <Highlight/>
+      <Clustering/>
       <Upcoming/>
       <Testimonials/>
       <TicketSection/>

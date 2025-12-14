@@ -3,6 +3,8 @@
 import React, { useState } from "react";
 import { CheckCircle, AlertTriangle, Info } from "lucide-react";
 
+/* ================= TYPES ================= */
+
 type FormState = {
   depression: number | "";
   suicidal_thoughts: number | "";
@@ -18,6 +20,8 @@ type ApiResponse = {
   group: string;
   recommendations: string[];
 };
+
+/* ================= UI COMPONENTS ================= */
 
 const Section = ({
   title,
@@ -51,7 +55,7 @@ const Select = ({
       name={name}
       value={value}
       onChange={onChange}
-      className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-primary focus:outline-none"
+      className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-primary"
       required
     >
       {options.map((o, i) => (
@@ -172,7 +176,9 @@ const Recommendation: React.FC = () => {
   return (
     <section className="min-h-screen bg-gradient-to-br from-blue-50 to-white py-20">
       <div className="max-w-6xl mx-auto px-4">
-        <div className="text-center mb-14" style={{marginTop:'90px'}}>
+
+        {/* HEADER */}
+        <div className="text-center mb-14 mt-20">
           <h1 className="text-4xl font-extrabold text-primary mb-4">
             Student Well-Being Assessment
           </h1>
@@ -200,7 +206,7 @@ const Recommendation: React.FC = () => {
             />
 
             <Select
-              label="Suicidal thoughts?"
+              label="Have you ever had suicidal thoughts?"
               name="suicidal_thoughts"
               value={form.suicidal_thoughts}
               onChange={handleChange}
@@ -212,92 +218,87 @@ const Recommendation: React.FC = () => {
             />
           </Section>
 
+          <Section title="Lifestyle">
+            <Select
+              label="Sleep Duration"
+              name="sleep_duration"
+              value={form.sleep_duration}
+              onChange={handleChange}
+              options={[
+                { label: "Select", value: "" },
+                { label: "Less than 5 hours", value: 1 },
+                { label: "5–6 hours", value: 2 },
+                { label: "7–8 hours", value: 3 },
+                { label: "More than 8 hours", value: 4 }
+              ]}
+            />
+
+            <Select
+              label="Dietary Habits"
+              name="dietary_habits"
+              value={form.dietary_habits}
+              onChange={handleChange}
+              options={[
+                { label: "Select", value: "" },
+                { label: "Unhealthy", value: 1 },
+                { label: "Moderate", value: 2 },
+                { label: "Healthy", value: 3 }
+              ]}
+            />
+          </Section>
+
           <Section title="Academic Experience">
             <RangeSlider label="Financial Stress" name="financial_stress" value={form.financial_stress} onChange={handleChange} />
             <RangeSlider label="Academic Pressure" name="academic_pressure" value={form.academic_pressure} onChange={handleChange} />
             <RangeSlider label="Study Satisfaction" name="study_satisfaction" value={form.study_satisfaction} onChange={handleChange} />
           </Section>
 
+          {error && <p className="text-red-600 text-center font-semibold">{error}</p>}
+
           <button className="w-full py-4 bg-primary text-white rounded-xl text-lg font-bold">
             {loading ? "Analyzing..." : "Get My Recommendation"}
           </button>
         </form>
 
-        {/* ================= RESULT ================= */}
+        {/* RESULT */}
         {result && (
-          <div className="mt-20 space-y-12">
-
-            {/* HEADER CARD */}
-            <div
-              className={`rounded-3xl p-8 shadow-xl ${
-                isHigh
-                  ? "bg-emerald-50 border border-emerald-200"
-                  : "bg-rose-50 border border-rose-200"
-              }`}
-            >
-              <div className="flex items-center gap-6">
+          <div className="mt-20 space-y-10">
+            <div className={`rounded-3xl p-8 shadow-xl ${isHigh ? "bg-emerald-50 border-emerald-200" : "bg-rose-50 border-rose-200"} border`}>
+              <div className="flex gap-6 items-center">
                 {isHigh ? (
                   <CheckCircle className="w-14 h-14 text-emerald-600" />
                 ) : (
                   <AlertTriangle className="w-14 h-14 text-rose-600" />
                 )}
-
                 <div>
-                  <span
-                    className={`inline-block px-4 py-1 rounded-full text-sm font-bold mb-2 ${
-                      isHigh
-                        ? "bg-emerald-600 text-white"
-                        : "bg-rose-600 text-white"
-                    }`}
-                  >
-                  </span>
-
-                  <h2 className="text-3xl font-extrabold">
-                    {result.group}
-                  </h2>
-
+                  <h2 className="text-3xl font-extrabold">{result.group}</h2>
                   <p className="text-gray-700 mt-2 max-w-2xl">
-                    This diagnosis is generated using an unsupervised clustering
-                    model based on academic pressure, lifestyle habits, and
-                    mental health indicators.
+                    Generated using clustering on mental health, academic pressure,
+                    lifestyle, and satisfaction indicators.
                   </p>
                 </div>
               </div>
             </div>
 
-            {/* RECOMMENDATIONS */}
             <div>
-              <h3 className="text-2xl font-bold mb-6">
-                Recommended Actions
-              </h3>
-
+              <h3 className="text-2xl font-bold mb-6">Recommended Actions</h3>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 {result.recommendations.map((rec, i) => (
-                  <div
-                    key={i}
-                    className="bg-white rounded-2xl p-6 shadow border hover:shadow-lg transition"
-                  >
-                    <div className="flex gap-4 items-start">
+                  <div key={i} className="bg-white rounded-2xl p-6 shadow border">
+                    <div className="flex gap-4">
                       <div className="w-9 h-9 flex items-center justify-center rounded-full bg-primary text-white font-bold">
                         {i + 1}
                       </div>
-                      <p className="text-gray-700 leading-relaxed">
-                        {rec}
-                      </p>
+                      <p className="text-gray-700">{rec}</p>
                     </div>
                   </div>
                 ))}
               </div>
             </div>
 
-            {/* DISCLAIMER */}
-            <div className="flex justify-center">
-              <div className="flex gap-3 text-sm text-gray-500 italic max-w-xl text-center">
-                <Info className="w-4 h-4 mt-1" />
-                This assessment is intended for academic and informational
-                purposes only and does not replace professional psychological
-                or medical consultation.
-              </div>
+            <div className="flex justify-center text-sm text-gray-500 italic">
+              <Info className="w-4 h-4 mt-1 mr-2" />
+              This assessment is informational and does not replace professional advice.
             </div>
           </div>
         )}

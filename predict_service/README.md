@@ -16,16 +16,16 @@ pip install -r requirements.txt
 3. Run the service:
 
 ```powershell
-uvicorn main:app --reload --port 8000
+uvicorn main:app --reload --port 8001
 ```
 
 4. Health check:
 
-GET http://127.0.0.1:8000/health
+GET http://127.0.0.1:8001/health
 
 5. Predict endpoint (POST):
 
-POST http://127.0.0.1:8000/predict
+POST http://127.0.0.1:8001/predict
 Content-Type: application/json
 
 Body example:

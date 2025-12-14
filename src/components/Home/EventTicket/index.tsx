@@ -51,7 +51,7 @@ const EventTicket = () => {
                                         </p>
                                     </div>
                                     <Link
-                                        href="/"
+                                        href="/cgpa-prediction"
                                         className="btn btn-1 hover-filled-slide-down w-full text-center rounded-lg overflow-hidden"
                                     >
                                         <span>Start Predicting</span>
